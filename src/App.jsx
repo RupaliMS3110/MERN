@@ -1,15 +1,25 @@
-import { useState } from 'react'
+import { BrowserRouter,Routes,Route } from 'react-router-dom'
 
-import './App.css'
+import SignUp from './pages/SignUp'
+import Home from './pages/home'
+import Profile from './pages/profile'
+import About from './pages/about'
+import SignIn from './pages/signIn'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <>
-    <h1 className='text-3xl font-bold text-red-600'>Rupali Sable</h1>
+    <BrowserRouter>
+    <Routes>
+      <Route path='/' element={<Home/>}/>
+      <Route path='/profile' element={<Profile/>}/>
+      <Route path='/about' element={<About/>}/>
+      <Route path='/signIn' element={<SignIn/>}/>
+      <Route path='/signUp' element={<SignUp/>}/>
+     
+    </Routes>
+    </BrowserRouter>
 
-    </>
   )
 }
 
